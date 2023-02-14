@@ -34,4 +34,6 @@ enum AlignmentType {
 ```
 ```
 template<int InnerStrideAtCompileTime, int OuterStrideAtCompileTime> class Stride;
+template<int Value = Dynamic> class InnerStride;
+template<int Value = Dynamic> class OuterStride;
 ```
