@@ -32,3 +32,6 @@ enum AlignmentType {
 #endif
 };
 ```
+```
+template<int InnerStrideAtCompileTime, int OuterStrideAtCompileTime> class Stride;
+```
