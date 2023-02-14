@@ -37,3 +37,5 @@ template<int InnerStrideAtCompileTime, int OuterStrideAtCompileTime> class Strid
 template<int Value = Dynamic> class InnerStride;
 template<int Value = Dynamic> class OuterStride;
 ```
++ InnerStrideは0軸目(デフォルトだと列優先なので)列方向におけるストライド量
++ OuterStrideは1軸目(デフォルトで)行方向におけるストライド量
