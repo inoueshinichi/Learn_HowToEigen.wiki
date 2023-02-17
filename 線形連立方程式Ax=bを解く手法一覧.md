@@ -1,6 +1,6 @@
 線形連立方程式 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{b}$ を解く方法は複数ある. また,アルゴリズムも係数行列Aの特性に応じて幾通りもある.
 + 加減法
-+ 行基本変形(掃き出し法, ガウスの消去法)
++ ガウスの消去法 (行基本変形,掃き出し法)
 + クラメルの公式
 + 逆行列法 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{b}$ -> $\boldsymbol{A}^{-1}\boldsymbol{A}\boldsymbol{x}= \boldsymbol{A}^{-1}\boldsymbol{b}$ -> $\boldsymbol{x}=\boldsymbol{A}^{-1}\boldsymbol{b}$ つまり, 逆行列を求める.
 + 最小二乗法 $||\boldsymbol{A}\boldsymbol{x}-\boldsymbol{b}||^{2}$ の最小値を求める問題に帰着させる
@@ -8,20 +8,25 @@
 ### 解法対象と係数行列Aの特性に応じたアルゴリズム一覧(Eigen実装)
 | 解法対象 | カテゴリ | 手法名 | 計算コスト | 数値精度 | 係数行列Aの条件 | Eigenのクラス |
 | :-- | :-- | :-- | :-- | :-- | :-- | :-- |
-| 行基本変形 | LU分解 | 部分ピポット | 小 | 低 | Aが正方行列の場合 | Eigen::PartialPivLU |
+| ガウスの消去法| LU分解 | 部分ピポット | 小 | 低 | Aが正方行列の場合 | Eigen::PartialPivLU |
 | - | - | 完全ピポット | 大 | 高 | - | Eigen::FullPivLU |
-| 行基本変形 | Cholesky分解 | コレスキー分解 | 小 | 低 | Aが実対称行列, または自己随伴行列で正定値であることが分かっている場合 | Eigen::LLT |
+| ガウスの消去法 | Cholesky分解 | コレスキー分解 | 小 | 低 | Aが実対称行列, または自己随伴行列で正定値であることが分かっている場合 | Eigen::LLT |
 | - | - | 修正コレスキー分解 | 大 | 高 | - | Eigen::LDLT |
-| 最小二乗法 | QR分解 | ハウスホルダー変換 | 小 | 低 | Aが矩形の場合 | Eigen::HouseholderQR |
+| ガウスの消去法 | QR分解 | ハウスホルダー変換 | 小 | 低 | Aが矩形の場合 | Eigen::HouseholderQR |
 | - | - | 未調査 | 中 | 中 | - | Eigen::ColPivHouseholderQR |
 | - | - | 未調査 | 大 | 高 | - | Eigen::FullPivHouseholderQR |
-| 逆行列法 | 固有値分解 | 実行列固有値分解 | 大 | 未調査 | Aが実行列の場合 | Eigen::EigenSolver |
+| 逆行列法 or 最小二乗法 | 固有値分解(EV) | 実行列固有値分解 | 大 | 未調査 | Aが実行列の場合 | Eigen::EigenSolver |
 | - | - | 複素数行列固有値分解 | 大大 | 未調査 | Aが複素行列の場合 | Eigen::ComplexEigenSolver |
 | - | - | 実対称or自己随伴行列固有値分解 | 小 | 未調査 | Aが実対称or自己随伴行列(実対称行列の複素数拡張版=エルミート行列)の場合 | Eigen::SelfAdjointEigenSolver |
 | - | 一般固有値分解 | 未調査 | 未調査 | 未調査 | Aが実行列の場合 | Eigen::GeneralizedEigenSolver |
 | -| - | 未調査 | 未調査 | 未調査 | Aが実対称or自己随伴行列の場合 | Eigen::GeneralizedSelfAdjointEigenSolver |
-| 最小二乗法 | 特異値分解 | Jacobi法 | 行列のサイズが増えると非常に大 | 高 | Aが列の数と同じランクを持っていない場合 | Eigen::JacobiSVD |
+| 最小二乗法 | 特異値分解(SVD) | Jacobi法 | 行列のサイズが増えると非常に大 | 高 | Aが列の数と同じランクを持っていない場合 | Eigen::JacobiSVD |
 | - | - | 未調査(BDC法?) | 小 | 低 | - | Eigen::BDCSVD |
+
+### 勘所
++ 連立方程式を解く場合の計算コスト(逆行列法 > 最小二乗法 > ガウスの消去法) -> LU分解が第一候補. しかし, LU分解は数値的安定性が保証できない. 第二候補はQR分解になる.
++ 最小二乗法で連立方程式を解く場合の選択肢は, 固有値分解(EV) or QR分解 or 特異値分解(SVD).
++ 固有値分解(EV) or 特異値分解(SVD)の場合, ムーア・ペンローズの擬似逆行列(一般逆行列)を求めることができる. 
 
 
 ### 参考
@@ -29,3 +34,4 @@
 + https://mathwords.net/lubunkai
 + http://www.slis.tsukuba.ac.jp/~fujisawa.makoto.fu/cgi-bin/wiki/index.php?%CF%A2%CE%A91%BC%A1%CA%FD%C4%F8%BC%B0%A1%A7%BB%B0%B3%D1%CA%AC%B2%F2
 + https://ja.wikipedia.org/wiki/固有値分解
++ https://decafish.blog.ss-blog.jp/2013-12-11-1
