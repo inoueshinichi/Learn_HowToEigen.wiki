@@ -6,13 +6,13 @@
 + 最小二乗法 $||\boldsymbol{A}\boldsymbol{x}-\boldsymbol{b}||^{2}$ の最小値を求める問題に帰着させる
 
 ### 解法対象と係数行列Aの特性に応じたアルゴリズム一覧(Eigen実装)
-| 解法対象 | カテゴリ | 手法名 | 計算コスト | 数値精度 | 使用条件 | Eigenのクラス |
+| 解法対象 | カテゴリ | 手法名 | 計算コスト | 数値精度 | 係数行列Aの条件 | Eigenのクラス |
 | :-- | :-- | :-- | :-- | :-- | :-- | :-- |
 | 行基本変形 | LU分解 | 部分ピポット | 小 | 低 | Aが正方行列の場合 | Eigen::PartialPivLU |
 | - | - | 完全ピポット | 大 | 高 | - | Eigen::FullPivLU |
 | 行基本変形 | Cholesky分解 | コレスキー分解 | 小 | 低 | Aが実対称行列, または自己随伴行列で正定値であることが分かっている場合 | Eigen::LLT |
 | - | - | 修正コレスキー分解 | 大 | 高 | - | Eigen::LDLT |
-| 最小二乗法 | QR分解 | ハウスホルダー変換 | 小 | 低 | 最小二乗法による解法で, Aが矩形の場合 | Eigen::HouseholderQR |
+| 最小二乗法 | QR分解 | ハウスホルダー変換 | 小 | 低 | Aが矩形の場合 | Eigen::HouseholderQR |
 | - | - | 未調査 | 中 | 中 | - | Eigen::ColPivHouseholderQR |
 | - | - | 未調査 | 大 | 高 | - | Eigen::FullPivHouseholderQR |
 | 未調査 | 固有値分解 | 実行列固有値分解 | 小 | 未調査 | Aが実行列の場合 | Eigen::EigenSolver |
