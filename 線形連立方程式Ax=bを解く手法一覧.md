@@ -12,7 +12,7 @@
 | - | - | 完全ピポット | 大 | 高 | - | Eigen::FullPivLU |
 | ガウスの消去法 | Cholesky分解 | コレスキー分解 | 小 | 低 | Aが実対称行列, または自己随伴行列で正定値であることが分かっている場合 | Eigen::LLT |
 | - | - | 修正コレスキー分解 | 大 | 高 | - | Eigen::LDLT |
-| ガウスの消去法 | QR分解 | ハウスホルダー変換 | 小 | 低 | Aが矩形の場合 | Eigen::HouseholderQR |
+| ガウスの消去法 or 最小二乗法 | QR分解 | ハウスホルダー変換 | 小 | 低 | Aが矩形の場合 | Eigen::HouseholderQR |
 | - | - | 未調査 | 中 | 中 | - | Eigen::ColPivHouseholderQR |
 | - | - | 未調査 | 大 | 高 | - | Eigen::FullPivHouseholderQR |
 | 逆行列法 or 最小二乗法 | 固有値分解(EV) | 実行列固有値分解 | 大 | 未調査 | Aが実行列の場合 | Eigen::EigenSolver |
