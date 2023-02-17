@@ -1,7 +1,7 @@
-## 線形連立方程式を解く方法一覧
-$\boldsymbol{A}\boldsymbol{x}=\boldsymbol{b}$ を解く方法は複数ある
+## 線形連立方程式を解く方法一覧  
+$\boldsymbol{A}\boldsymbol{x}=\boldsymbol{b}$ を解く方法は複数ある  
 | 手法カテゴリ | 手法名 | 計算コスト | 数値精度 | 使用条件 | Eigenのクラス |
-| :-- | :-- | :-- | :-- |
+| :-- | :-- | :-- | :-- | :-- | :-- |
 | LU分解 | 部分ピポット | 小 | 低 | Aが正方行列の場合 | Eigen::PartialPivLU\<Eigen::MatrixXd\> |
 | - | 完全ピポット | 大 | 高 | - | Eigen::FullPivLU\<Eigen::MatrixXd\> |
 | Cholesky分解 | LLT | 小 | 低 | Aが実対称行列, または自己随伴行列で正定値であることが分かっている場合 | Eigen::LLT\<Eigen::MatrixXd\> |
