@@ -3,7 +3,7 @@
 + 行基本変形(掃き出し法)
 + クラメルの公式
 + 逆行列法 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{b}$ -> $(\boldsymbol{A}-\boldsymbol{I}\boldsymbol{b})\boldsymbol{x}=\boldsymbol{0}$ -> $(\boldsymbol{A}-\boldsymbol{I}\boldsymbol{b})$ のInverseを求める
-+ 最小二乗法 $||\boldsymbol{A}\boldsymbol{x}-\boldsymbol{b}||^{2} の最小値を求める問題に帰着させる
++ 最小二乗法 $||\boldsymbol{A}\boldsymbol{x}-\boldsymbol{b}||^{2}$ の最小値を求める問題に帰着させる
 
 ### 解法と係数行列Aの特性に応じたアルゴリズム一覧(Eigen実装)
 | 手法カテゴリ | 手法名 | 計算コスト | 数値精度 | 使用条件 | Eigenのクラス |
