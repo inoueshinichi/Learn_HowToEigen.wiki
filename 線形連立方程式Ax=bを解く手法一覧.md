@@ -2,6 +2,7 @@
 + 加減法
 + 行基本変形(掃き出し法)
 + クラメルの公式
++ ガウスの消去法
 + 逆行列法 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{b}$ -> $\boldsymbol{A}^{-1}\boldsymbol{A}\boldsymbol{x}= \boldsymbol{A}^{-1}\boldsymbol{b}$ -> $\boldsymbol{x}=\boldsymbol{A}^{-1}\boldsymbol{b}$ つまり, 逆行列を求める.
 + 最小二乗法 $||\boldsymbol{A}\boldsymbol{x}-\boldsymbol{b}||^{2}$ の最小値を求める問題に帰着させる
 
