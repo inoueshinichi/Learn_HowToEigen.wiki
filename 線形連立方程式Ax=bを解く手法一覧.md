@@ -27,7 +27,11 @@
 + 逆行列を求める計算はコスト大なのでなんとしても避けたい
 + 連立方程式を解く場合の計算コスト(逆行列法 > 最小二乗法 > ガウスの消去法) -> LU分解が第一候補. しかし, LU分解は数値的安定性が保証できない. 第二候補はQR分解になる.
 + 最小二乗法で連立方程式を解く場合の選択肢は, 固有値分解(EV) or QR分解 or 特異値分解(SVD).
+
+### 余談
 + 最小二乗法では, ムーア・ペンローズの擬似逆行列(一般逆行列)を求めることができる. 
++ 一般逆行列は $\boldsymbol{A}^{+}=(\boldsymbol{A}^{T}\boldsymbol{A})^{-1}\boldsymbol{A}^{T}$ で求まるが, 逆行列の計算が入るため計算コスト大. しかも数値計算も安定しない.
++ 特異値分解(SVD)で $\boldsymbol{A}^{+}=\boldsymbol{V}\boldsymbol{Σ}^{-1}\boldsymbol{U}^{T}$ と逆行列計算を回避する.
 
 
 ### 参考
@@ -36,3 +40,4 @@
 + http://www.slis.tsukuba.ac.jp/~fujisawa.makoto.fu/cgi-bin/wiki/index.php?%CF%A2%CE%A91%BC%A1%CA%FD%C4%F8%BC%B0%A1%A7%BB%B0%B3%D1%CA%AC%B2%F2
 + https://ja.wikipedia.org/wiki/固有値分解
 + https://decafish.blog.ss-blog.jp/2013-12-11-1
++ https://qiita.com/fukushima1981/items/643aa4ced546dca1fe2a
