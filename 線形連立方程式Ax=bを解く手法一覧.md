@@ -28,3 +28,4 @@
 + https://qiita.com/MusicScience37/items/13fefa6bed25ab8fb6e9
 + https://mathwords.net/lubunkai
 + http://www.slis.tsukuba.ac.jp/~fujisawa.makoto.fu/cgi-bin/wiki/index.php?%CF%A2%CE%A91%BC%A1%CA%FD%C4%F8%BC%B0%A1%A7%BB%B0%B3%D1%CA%AC%B2%F2
++ https://ja.wikipedia.org/wiki/固有値分解
