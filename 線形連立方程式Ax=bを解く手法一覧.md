@@ -1,15 +1,14 @@
 線形連立方程式 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{b}$ を解く方法は複数ある. また,アルゴリズムも係数行列Aの特性に応じて幾通りもある.
 + 加減法
-+ 行基本変形(掃き出し法)
++ 行基本変形(掃き出し法, ガウスの消去法)
 + クラメルの公式
-+ ガウスの消去法
 + 逆行列法 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{b}$ -> $\boldsymbol{A}^{-1}\boldsymbol{A}\boldsymbol{x}= \boldsymbol{A}^{-1}\boldsymbol{b}$ -> $\boldsymbol{x}=\boldsymbol{A}^{-1}\boldsymbol{b}$ つまり, 逆行列を求める.
 + 最小二乗法 $||\boldsymbol{A}\boldsymbol{x}-\boldsymbol{b}||^{2}$ の最小値を求める問題に帰着させる
 
 ### 解法と係数行列Aの特性に応じたアルゴリズム一覧(Eigen実装)
 | 解法 | カテゴリ | 手法名 | 計算コスト | 数値精度 | 使用条件 | Eigenのクラス |
 | :-- | :-- | :-- | :-- | :-- | :-- | :-- |
-| 逆行列法 | LU分解 | 部分ピポット | 小 | 低 | Aが正方行列の場合 | Eigen::PartialPivLU |
+| 行基本変形 | LU分解 | 部分ピポット | 小 | 低 | Aが正方行列の場合 | Eigen::PartialPivLU |
 | - | - | 完全ピポット | 大 | 高 | - | Eigen::FullPivLU |
 | 行基本変形? | Cholesky分解 | LLT | 小 | 低 | Aが実対称行列, または自己随伴行列で正定値であることが分かっている場合 | Eigen::LLT |
 | - | - | LDLT | 小 | 高 | - | Eigen::LDLT |
