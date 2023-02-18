@@ -11,7 +11,7 @@
 + 加減法
 + ガウスの消去法 (行基本変形,掃き出し法)
 + クラメルの公式
-+ 逆行列法 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{b}$ -> $\boldsymbol{A}^{-1}\boldsymbol{A}\boldsymbol{x}= \boldsymbol{A}^{-1}\boldsymbol{b}$ -> $\boldsymbol{x}=\boldsymbol{A}^{-1}\boldsymbol{b}$ つまり, 逆行列を求める.
++ 逆行列法 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{b}$ -> $\boldsymbol{A}^{-1}\boldsymbol{A}\boldsymbol{x}= \boldsymbol{A}^{-1}\boldsymbol{b}$ -> $\boldsymbol{x}=\boldsymbol{A}^{-1}\boldsymbol{b}$ つまり, 逆行列を求める. 逆行列を求める操作が遅すぎるので基本使わない.
 + 最小二乗法 $||\boldsymbol{A}\boldsymbol{x}-\boldsymbol{b}||^{2}$ の最小値を求める問題に帰着させる
 
 ### 解法対象と係数行列Aの特性に応じたアルゴリズム一覧(Eigen実装)
