@@ -17,4 +17,16 @@ public:
 };
 ```
 
+### Eigen型が持つメモリをstlのコンテナにコピーするときは専用のAllocatorを使用する
+```
+Eigen::Vector4f eigen_vec;
+eigen_vec << 1.f, 2.f, 3.f, 4.f;
+
+std::map<int, Eigen::Vector4f, std::less<int>, 
+  Eigen::aligned_allocator<std::pair<const int, Eigen::Vector4f>>> mapInt2EigenVector4f;
+
+mapInt2EigenVector4f[0] = eigen_vec;
+```
+
+
 
