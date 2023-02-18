@@ -15,36 +15,37 @@
 + 最小二乗法 $||\boldsymbol{A}\boldsymbol{x}-\boldsymbol{b}||^{2}$ の最小値を求める問題に帰着させる
 
 ### 解法対象と係数行列Aの特性に応じたアルゴリズム一覧(Eigen実装)
-| 解法対象 | カテゴリ | 手法名 | 計算コスト | 数値精度 | 係数行列Aの条件 | Eigenのクラス |
-| :-- | :-- | :-- | :-- | :-- | :-- | :-- |
-| ガウスの消去法| LU分解 | 部分ピポット | 小 | 低 | 正則行列の場合 | Eigen::PartialPivLU |
-| - | - | 完全ピポット | 大 | 高 | なし | Eigen::FullPivLU |
-| ガウスの消去法 | Cholesky分解 | コレスキー分解 | 小小 | Aの条件数次第 | 実対称行列or自己随伴行列で正定値の場合 | Eigen::LLT |
-| - | - | 修正コレスキー分解 | 小小 | 高 | 実対称行列or自己随伴行列で半正定値or半負定値の場合 | Eigen::LDLT |
-| ガウスの消去法 or 最小二乗法 | QR分解 | ハウスホルダー変換 | 小 | Aの条件数次第(下記2派生種を推奨) | 正方行列の場合 | Eigen::HouseholderQR |
-| - | - | 列ピポットハウスホルダー変換 | 小 | 中 (推奨) | なし | Eigen::ColPivHouseholderQR |
-| - | - | 完全ピポットハウスホルダー変換 | 大 | 高 | なし | Eigen::FullPivHouseholderQR |
-| 未調査 | 未調査 | 完全直交化分解 | 小 | 中 | なし | Eigen:: CompleteOrthogonalDecomposition |
-| 逆行列法(x) or 最小二乗法 | 固有値分解(EVD) | 実行列固有値分解 | 大 | 未調査 | 実正方行列の場合 | Eigen::EigenSolver |
-| x | - | 複素数行列固有値分解 | 大大 | 未調査 | 正方行列の場合 | Eigen::ComplexEigenSolver |
-| x | - | 実対称or自己随伴行列固有値分解 | 小 | 中 | 実対称or自己随伴行列(実対称行列の複素数拡張版=エルミート行列)の場合 | Eigen::SelfAdjointEigenSolver |
-| x | 一般固有値分解 | 未調査 | 未調査 | 未調査 | 実行列の場合 | Eigen::GeneralizedEigenSolver |
-| x | - | 未調査 | 未調査 | 未調査 | 実対称or自己随伴行列の場合 | Eigen::GeneralizedSelfAdjointEigenSolver |
-| 最小二乗法 | 特異値分解(SVD) | Jacobi法 | 行列のサイズが10を超えだすと非常に大 | 高 | Aが列の数と同じランクを持っていない場合 | Eigen::JacobiSVD |
-| - | - | 未調査(BDC法?) | 中 (大きな行列に使える. おすすめ) | 中 | - | Eigen::BDCSVD |
+| 解法対象 | カテゴリ | 手法名 | 計算コスト | 数値精度 | 係数行列Aの条件 | Eigenのクラス | 使い勝手 |
+| :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- |
+| ガウスの消去法| LU分解 | 部分ピポット | 小 | 低 | 正則行列の場合 | Eigen::PartialPivLU | ◯ |
+| - | - | 完全ピポット | 大 | 高 | なし | Eigen::FullPivLU | △ |
+| ガウスの消去法 | Cholesky分解 | コレスキー分解 | 小小 | Aの条件数次第 | 実対称行列or自己随伴行列で正定値の場合 | Eigen::LLT | △ |
+| - | - | 修正コレスキー分解 | 小小 | 高 | 実対称行列or自己随伴行列で半正定値or半負定値の場合 | Eigen::LDLT | △ |
+| ガウスの消去法 or 最小二乗法 | QR分解 | ハウスホルダー変換 | 小 | Aの条件数次第(下記2派生種を推奨) | 正方行列の場合 | Eigen::HouseholderQR | × |
+| - | - | 列ピポットハウスホルダー変換 | 小 | 中 (推奨) | なし | Eigen::ColPivHouseholderQR | ◯ |
+| - | - | 完全ピポットハウスホルダー変換 | 大 | 高 | なし | Eigen::FullPivHouseholderQR | ◯ |
+| 未調査 | 未調査 | 完全直交化分解 | 小 | 中 | なし | Eigen:: CompleteOrthogonalDecomposition | △ |
+| 逆行列法 or 最小二乗法 | 固有値分解(EVD) | 実行列固有値分解 | 大 | 未調査 | 実正方行列の場合 | Eigen::EigenSolver | × |
+| - | - | 複素数行列固有値分解 | 大大 | 未調査 | 正方行列の場合 | Eigen::ComplexEigenSolver | × |
+| - | - | 実対称or自己随伴行列固有値分解 | 小 | 中 | 実対称or自己随伴行列(実対称行列の複素数拡張版=エルミート行列)の場合 | Eigen::SelfAdjointEigenSolver | × |
+| - | 一般固有値分解 | 未調査 | 未調査 | 未調査 | 実行列の場合 | Eigen::GeneralizedEigenSolver | × |
+| - | - | 未調査 | 未調査 | 未調査 | 実対称or自己随伴行列の場合 | Eigen::GeneralizedSelfAdjointEigenSolver | × |
+| 最小二乗法 | 特異値分解(SVD) | Jacobi法 | 行列のサイズが10を超えだすと非常に大 | 高 | Aが列の数と同じランクを持っていない場合 | Eigen::JacobiSVD | △ |
+| - | - | 未調査(BDC法?) | 中 (大きな行列に使える. おすすめ) | 中 | - | Eigen::BDCSVD | ◯ |
 
 ### 勘所
 + 逆行列を求める計算はコスト大なのでなんとしても避けたい
-+ 連立方程式を解く場合の計算コスト(逆行列法 > 最小二乗法 > ガウスの消去法) -> LU分解が第一候補. しかし, LU分解は数値的安定性が保証できない. 第二候補はQR分解になる. 第三候補はCholesky分解 (計算コスト Cholesky分解 > QR分解)
-+ Cholesky分解は使用する場面は殆どない. QR分解で事足りる.
-+ 最小二乗法で連立方程式を解く場合の選択肢は, 固有値分解(EVD) or QR分解 or 特異値分解(SVD).
++ 連立方程式を解く場合の計算コスト(逆行列法 > 最小二乗法 > ガウスの消去法) -> LU分解が第一候補. しかし, LU分解は数値的安定性が保証できない. 第二候補はQR分解になる. 第三候補は特異値分解(SVD) or Cholesky分解 (計算コスト Cholesky分解 > QR分解(ハウスホルダー法))
++ Cholesky分解は使用する場面は殆どない. QR分解or特異値分解で事足りる.
++ 最小二乗法で連立方程式を解く場合の選択肢は, 固有値分解(EVD) or QR分解 or 特異値分解(SVD). 第一候補は特異値分解(SVD)orQR分解. 固有値分解(EVD)は基本使わない.
 + 係数行列Aのランクが列数と異なる場合(係数行列Aが矩形も含まれる)の連立方程式を解く選択肢は, QR分解 or 特異値分解(SVD).
++ QR分解(Eigen::ColPivHouseholderQR)使っとけば安心.
 
 ### 余談
 + 最小二乗法では, ムーア・ペンローズの擬似逆行列(一般逆行列)を求めることができる. 
 + 一般逆行列は $\boldsymbol{A}^{+}=(\boldsymbol{A}^{T}\boldsymbol{A})^{-1}\boldsymbol{A}^{T}$ で求まるが, 逆行列の計算が入るため計算コスト大. しかも数値計算も安定しない.
 + 特異値分解(SVD)で $\boldsymbol{A}^{+}=\boldsymbol{V}\boldsymbol{Σ}^{-1}\boldsymbol{U}^{T}$ と逆行列計算を回避する.
-+ 方程式の数に対して求める解の個数が少ない場合(工学あるある)では, 最小二乗法&特異値分解(SVD)で尤もらしい解を求めるのが第一候補.
++ 方程式の数に対して求める解の個数が少ない場合(優決定形, 工学あるある)では, 最小二乗法&特異値分解(SVD)で尤もらしい解を求めるのが第一候補.
 
 
 ### 参考
