@@ -22,7 +22,7 @@
 | - | 一般固有値分解 | 未調査 | 未調査 | 未調査 | Aが実行列の場合 | Eigen::GeneralizedEigenSolver |
 | -| - | 未調査 | 未調査 | 未調査 | Aが実対称or自己随伴行列の場合 | Eigen::GeneralizedSelfAdjointEigenSolver |
 | 最小二乗法 | 特異値分解(SVD) | Jacobi法 | 行列のサイズが10を超えだすと非常に大 | 高 | Aが列の数と同じランクを持っていない場合 | Eigen::JacobiSVD |
-| - | - | 未調査(BDC法?) | 中 (大きな行列に使える. おすすめ) | 低 | - | Eigen::BDCSVD |
+| - | - | 未調査(BDC法?) | 中 (大きな行列に使える. おすすめ) | 中 | - | Eigen::BDCSVD |
 
 ### 勘所
 + 逆行列を求める計算はコスト大なのでなんとしても避けたい
