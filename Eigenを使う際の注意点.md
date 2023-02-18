@@ -41,4 +41,5 @@ arrayEigenVector3d.emplace_back(eigen_vec);
 ```
 
 ### Eigen型の関数引数は参照型orConst参照型のみ, 戻り値は値渡しでOK
+動的な行列やベクトルでは問題ないが、動的にするようなサイズのデータを値渡しするのは無駄なコピーを生成するためおすすめしない.
 
