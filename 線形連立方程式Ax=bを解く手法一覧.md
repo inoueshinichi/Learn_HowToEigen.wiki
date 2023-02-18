@@ -22,7 +22,7 @@
 | ガウスの消去法 | Cholesky分解 | コレスキー分解 | 小小 | Aの条件数次第 | 実対称行列or自己随伴行列で正定値の場合 | Eigen::LLT | △ |
 | - | - | 修正コレスキー分解 | 小小 | 高 | 実対称行列or自己随伴行列で半正定値or半負定値の場合 | Eigen::LDLT | △ |
 | ガウスの消去法 or 最小二乗法 | QR分解 | ハウスホルダー変換 | 小 | Aの条件数次第(下記2派生種を推奨) | 正方行列の場合 | Eigen::HouseholderQR | × |
-| - | - | 列ピポットハウスホルダー変換 | 小 | 中 (推奨) | なし | Eigen::ColPivHouseholderQR | ◯ |
+| - | - | 列ピポットハウスホルダー変換 | 小 | 中 (推奨) | なし | Eigen::ColPivHouseholderQR | ◎ |
 | - | - | 完全ピポットハウスホルダー変換 | 大 | 高 | なし | Eigen::FullPivHouseholderQR | ◯ |
 | 未調査 | 未調査 | 完全直交化分解 | 小 | 中 | なし | Eigen:: CompleteOrthogonalDecomposition | △ |
 | 逆行列法 or 最小二乗法 | 固有値分解(EVD) | 実行列固有値分解 | 大 | 未調査 | 実正方行列の場合 | Eigen::EigenSolver | × |
@@ -31,7 +31,7 @@
 | - | 一般固有値分解 | 未調査 | 未調査 | 未調査 | 実行列の場合 | Eigen::GeneralizedEigenSolver | × |
 | - | - | 未調査 | 未調査 | 未調査 | 実対称or自己随伴行列の場合 | Eigen::GeneralizedSelfAdjointEigenSolver | × |
 | 最小二乗法 | 特異値分解(SVD) | Jacobi法 | 行列のサイズが10を超えだすと非常に大 | 高 | Aが列の数と同じランクを持っていない場合 | Eigen::JacobiSVD | △ |
-| - | - | 未調査(BDC法?) | 中 (大きな行列に使える. おすすめ) | 中 | - | Eigen::BDCSVD | ◯ |
+| - | - | 未調査(BDC法?) | 中 (大きな行列に使える. おすすめ) | 中 | - | Eigen::BDCSVD | ◎ |
 
 ### 勘所
 + 逆行列を求める計算はコスト大なのでなんとしても避けたい
