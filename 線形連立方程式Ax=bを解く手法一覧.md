@@ -15,8 +15,8 @@
 | ガウスの消去法 or 最小二乗法 | QR分解 | ハウスホルダー変換 | 小 | 低 | Aが矩形の場合 | Eigen::HouseholderQR |
 | - | - | 未調査 | 中 | 中 | - | Eigen::ColPivHouseholderQR |
 | - | - | 未調査 | 大 | 高 | - | Eigen::FullPivHouseholderQR |
-| 逆行列法 or 最小二乗法 | 固有値分解(EVD) | 実行列固有値分解 | 大 | 未調査 | Aが実行列の場合 | Eigen::EigenSolver |
-| - | - | 複素数行列固有値分解 | 大大 | 未調査 | Aが複素行列の場合 | Eigen::ComplexEigenSolver |
+| 逆行列法 or 最小二乗法 | 固有値分解(EVD) | 実行列固有値分解 | 大 | 未調査 | Aが実非対称行列の場合 | Eigen::EigenSolver |
+| - | - | 複素数行列固有値分解 | 大大 | 未調査 | Aが複素非対称行列の場合 | Eigen::ComplexEigenSolver |
 | - | - | 実対称or自己随伴行列固有値分解 | 小 | 未調査 | Aが実対称or自己随伴行列(実対称行列の複素数拡張版=エルミート行列)の場合 | Eigen::SelfAdjointEigenSolver |
 | - | 一般固有値分解 | 未調査 | 未調査 | 未調査 | Aが実行列の場合 | Eigen::GeneralizedEigenSolver |
 | -| - | 未調査 | 未調査 | 未調査 | Aが実対称or自己随伴行列の場合 | Eigen::GeneralizedSelfAdjointEigenSolver |
