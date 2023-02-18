@@ -18,6 +18,7 @@ public:
 ```
 
 ### Eigen型が持つメモリをstlのコンテナにコピーするときは専用のAllocatorを使用する
+Eigen::Vector4f -> std::map
 ```
 Eigen::Vector4f eigen_vec;
 eigen_vec << 1.f, 2.f, 3.f, 4.f;
@@ -27,6 +28,13 @@ std::map<int, Eigen::Vector4f, std::less<int>,
 
 mapInt2EigenVector4f[0] = eigen_vec;
 ```
+std::vectorに挿入する際は, 専用の#include <Eigen/StdVector>が必要.
+```
+#incude <Eigen/StdVector>
 
+Eigen::Vector3d eigen_vec;
+eigen_vec << 1., 2., 3.;
 
-
+std::vector<Eigen::Vector3d, Eigen::aligned_allocator<Eigen::Vector3d>> arrayEigenVector3d;
+arrayEigenVector3d.emplace_back(eigen_vec);
+```
