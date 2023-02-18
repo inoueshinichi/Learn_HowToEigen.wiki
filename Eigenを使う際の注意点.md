@@ -18,6 +18,7 @@ public:
 ```
 
 ### Eigen型が持つメモリをstlのコンテナにコピーするときは専用のAllocatorを使用する
+※動的型Eigen::VectorXdなどはアロケータ指定は必要ない.
 Eigen::Vector4f -> std::map
 ```
 Eigen::Vector4f eigen_vec;
@@ -38,3 +39,6 @@ eigen_vec << 1., 2., 3.;
 std::vector<Eigen::Vector3d, Eigen::aligned_allocator<Eigen::Vector3d>> arrayEigenVector3d;
 arrayEigenVector3d.emplace_back(eigen_vec);
 ```
+
+### Eigen型の関数引数は参照型orConst参照型のみ, 戻り値は値渡しでOK
+
