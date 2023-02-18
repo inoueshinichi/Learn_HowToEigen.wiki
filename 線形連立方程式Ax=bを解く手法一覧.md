@@ -20,7 +20,7 @@
 | - | - | 実対称or自己随伴行列固有値分解 | 小 | 未調査 | Aが実対称or自己随伴行列(実対称行列の複素数拡張版=エルミート行列)の場合 | Eigen::SelfAdjointEigenSolver |
 | - | 一般固有値分解 | 未調査 | 未調査 | 未調査 | Aが実行列の場合 | Eigen::GeneralizedEigenSolver |
 | -| - | 未調査 | 未調査 | 未調査 | Aが実対称or自己随伴行列の場合 | Eigen::GeneralizedSelfAdjointEigenSolver |
-| 最小二乗法 | 特異値分解(SVD) | Jacobi法 | 行列のサイズが増えると非常に大 | 高 | Aが列の数と同じランクを持っていない場合 | Eigen::JacobiSVD |
+| 最小二乗法 | 特異値分解(SVD) | Jacobi法 | 行列のサイズが10を超えだすと非常に大 | 高 | Aが列の数と同じランクを持っていない場合 | Eigen::JacobiSVD |
 | - | - | 未調査(BDC法?) | 小 | 低 | - | Eigen::BDCSVD |
 
 ### 勘所
