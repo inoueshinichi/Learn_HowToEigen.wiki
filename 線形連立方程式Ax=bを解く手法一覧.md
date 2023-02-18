@@ -56,3 +56,4 @@
 + https://ja.wikipedia.org/wiki/固有値分解
 + https://decafish.blog.ss-blog.jp/2013-12-11-1
 + https://qiita.com/fukushima1981/items/643aa4ced546dca1fe2a
++ https://www.slideshare.net/wosugi/ss-79624897
