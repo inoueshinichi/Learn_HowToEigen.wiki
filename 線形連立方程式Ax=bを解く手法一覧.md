@@ -22,7 +22,7 @@
 | - | - | 完全ピポット | 大 | 高 | なし | Eigen::FullPivLU | △ |
 | ガウスの消去法 | Cholesky分解 | コレスキー分解 | 小小 | Aの条件数次第 | 実対称行列or自己随伴行列で正定値の場合 | Eigen::LLT | △ |
 | - | - | 修正コレスキー分解 | 小小 | 高 | 実対称行列or自己随伴行列で半正定値or半負定値の場合 | Eigen::LDLT | △ |
-| ガウスの消去法 or 最小二乗法 | QR分解 | ハウスホルダー変換 | 小 | Aの条件数次第(下記2派生種を推奨) | 正方行列の場合 | Eigen::HouseholderQR | × |
+| (ガウスの消去法 or) 最小二乗法 | QR分解 | ハウスホルダー変換 | 小 | Aの条件数次第(下記2派生種を推奨) | 正方行列の場合 | Eigen::HouseholderQR | × |
 | - | - | 列ピポットハウスホルダー変換 | 小 | 中 (推奨) | なし | Eigen::ColPivHouseholderQR | ◎ |
 | - | - | 完全ピポットハウスホルダー変換 | 大 | 高 | なし | Eigen::FullPivHouseholderQR | ◯ |
 | 未調査 | 未調査 | 完全直交化分解 | 小 | 中 | なし | Eigen:: CompleteOrthogonalDecomposition | △ |
