@@ -1,3 +1,14 @@
+### 参考
++ https://eigen.tuxfamily.org/dox/group__TopicLinearAlgebraDecompositions.html
++ https://qiita.com/MusicScience37/items/13fefa6bed25ab8fb6e9
++ https://mathwords.net/lubunkai
++ http://www.slis.tsukuba.ac.jp/~fujisawa.makoto.fu/cgi-bin/wiki/index.php?%CF%A2%CE%A91%BC%A1%CA%FD%C4%F8%BC%B0%A1%A7%BB%B0%B3%D1%CA%AC%B2%F2
++ https://ja.wikipedia.org/wiki/固有値分解
++ https://decafish.blog.ss-blog.jp/2013-12-11-1
++ https://qiita.com/fukushima1981/items/643aa4ced546dca1fe2a
++ https://www.slideshare.net/wosugi/ss-79624897
++ https://ja.wikipedia.org/wiki/条件数
+
 線形連立方程式 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{b}$ を解く方法は複数ある. また,アルゴリズムも係数行列Aの特性に応じて幾通りもある.
 
 係数行列Aの特性
@@ -48,14 +59,3 @@
 + 特異値分解(SVD)で $\boldsymbol{A}^{+}=\boldsymbol{V}\boldsymbol{Σ}^{-1}\boldsymbol{U}^{T}$ と逆行列計算を回避する.
 + 方程式の数に対して求める解の個数が少ない場合(優決定形, 工学あるある)では, 最小二乗法&特異値分解(SVD)で尤もらしい解を求めるのが第一候補.
 
-
-### 参考
-+ https://eigen.tuxfamily.org/dox/group__TopicLinearAlgebraDecompositions.html
-+ https://qiita.com/MusicScience37/items/13fefa6bed25ab8fb6e9
-+ https://mathwords.net/lubunkai
-+ http://www.slis.tsukuba.ac.jp/~fujisawa.makoto.fu/cgi-bin/wiki/index.php?%CF%A2%CE%A91%BC%A1%CA%FD%C4%F8%BC%B0%A1%A7%BB%B0%B3%D1%CA%AC%B2%F2
-+ https://ja.wikipedia.org/wiki/固有値分解
-+ https://decafish.blog.ss-blog.jp/2013-12-11-1
-+ https://qiita.com/fukushima1981/items/643aa4ced546dca1fe2a
-+ https://www.slideshare.net/wosugi/ss-79624897
-+ https://ja.wikipedia.org/wiki/条件数
